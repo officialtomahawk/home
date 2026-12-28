@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080808"><title>Live — TOMAHAWK</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head><body id="top"><div class="progress" id="progress"></div><header class="site-header">
+  <a class="brand" href="index.html" aria-label="TOMAHAWK home"><img src="assets/tomahawk-logo.png" alt="TOMAHAWK"></a>
+  <nav aria-label="Main navigation">
+    <a href="index.html">HOME</a><a href="music.html">MUSIC</a><a href="live.html">LIVE</a><a href="about.html">ABOUT</a><a href="contact.html">CONTACT</a>
+  </nav>
+  <div class="follow"><button class="header-link" id="follow-btn" aria-expanded="false" aria-haspopup="true">FOLLOW ↗</button><div class="follow-menu" id="follow-menu">
+    <a href="https://soundcloud.com/officialtomahawk" target="_blank" rel="noreferrer">SOUNDCLOUD<b>↗</b></a>
+    <a href="https://www.instagram.com/official.tomahawk" target="_blank" rel="noreferrer">INSTAGRAM<b>↗</b></a>
+    <a href="https://www.tiktok.com/@officialtomahawk" target="_blank" rel="noreferrer">TIKTOK<b>↗</b></a>
+    <a href="https://www.youtube.com/channel/UCJkFUNHzs8sHSF1ZQ4qJ-jg" target="_blank" rel="noreferrer">YOUTUBE<b>↗</b></a>
+    <a class="all" href="https://linktr.ee/officialtomahawk" target="_blank" rel="noreferrer">ALL LINKS<b>↗</b></a></div></div>
+</header><main>
+<section class="inner-hero"><h1>SEE YOU<br><em>OUT THERE.</em></h1><p>Live appearances and booking information.</p></section>
+<section class="content-section"><div class="shows" id="shows"></div><div class="shows-cta"><a class="button-link" href="contact.html">YOU? BOOK TOMAHAWK ↗</a><a class="button-link" href="past-events.html">PAST SHOWS ARCHIVE ↗</a><a class="button-link" href="tickets.html">OPEN TICKETDESK ↗</a></div></section>
+</main><footer><a class="footer-logo" href="index.html"><img src="assets/tomahawk-logo.png" alt="TOMAHAWK"></a><div class="footer-right"><a href="#top">BACK TO TOP ↑</a><small>© <span id="year"></span> TOMAHAWK. ALL RIGHTS RESERVED.</small></div></footer><script>document.getElementById('year').textContent=new Date().getFullYear();const p=document.getElementById('progress');window.addEventListener('scroll',()=>{if(p){const m=document.documentElement.scrollHeight-innerHeight;p.style.width=(m>0?scrollY/m*100:0)+'%'}});</script><script src="data.js"></script><script src="script.js"></script></body></html>

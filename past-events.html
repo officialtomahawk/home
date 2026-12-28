@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0c101a">
+  <title>Past Events — TOMAHAWK</title>
+  <meta name="description" content="Archiv vergangener TOMAHAWK-Auftritte und Live-Shows.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="ticket-shop.css">
+</head>
+<body class="archive-body" id="top">
+  <header class="site-header archive-header">
+    <a class="brand" href="index.html" aria-label="TOMAHAWK Home"><img src="assets/tomahawk-logo.png" alt="TOMAHAWK"></a>
+    <nav aria-label="Main navigation"><a href="index.html">HOME</a><a href="music.html">MUSIC</a><a href="live.html">LIVE</a><a href="about.html">ABOUT</a><a href="contact.html">CONTACT</a></nav>
+    <a class="archive-ticket-link" href="tickets.html">TICKETDESK ↗</a>
+  </header>
+  <main class="archive-main">
+    <section class="archive-hero"><p>THE ROAD SO FAR · TOMAHAWK LIVE</p><h1>PAST<br><em>EVENTS.</em></h1><div class="archive-hero-bottom"><span>EVERY SHOW LEAVES A STORY.</span><span id="archive-total">0 SHOWS ARCHIVED</span></div></section>
+    <section class="archive-content">
+      <div class="archive-heading"><div><span>SHOW HISTORY</span><h2>THE <em>ARCHIVE</em></h2></div><a href="live.html">← UPCOMING SHOWS</a></div>
+      <div class="archive-filters"><label>SEARCH<input id="archive-search" type="search" placeholder="City or event …"></label><label>YEAR<select id="archive-year"><option value="all">ALL YEARS</option></select></label><label>SORT<select id="archive-sort"><option value="latest">NEWEST FIRST</option><option value="oldest">OLDEST FIRST</option></select></label></div>
+      <div class="archive-list" id="archive-list" aria-live="polite"></div>
+      <div class="archive-no-results" id="archive-empty" hidden><strong>NO ARCHIVED SHOWS FOUND.</strong><p>Change your search or year selection.</p></div>
+    </section>
+  </main>
+  <footer><a class="footer-logo" href="index.html"><img src="assets/tomahawk-logo.png" alt="TOMAHAWK"></a><div class="footer-right"><a href="#top">BACK TO TOP ↑</a><small>© <span id="archive-footer-year"></span> TOMAHAWK. ALL RIGHTS RESERVED.</small></div></footer>
+  <script src="data.js"></script><script src="archive.js"></script>
+</body></html>

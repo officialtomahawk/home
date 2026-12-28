@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f9">
+  <meta name="description" content="TicketDesk — entdecke TOMAHAWK Live-Events, speichere Shows und verwalte deine Ticket-Auswahl.">
+  <title>TicketDesk — Live starts here</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ticket-shop.css">
+</head>
+<body class="td-body">
+  <div class="td-topline"><span>LIVE EXPERIENCES, MADE SIMPLE.</span><span>THE OFFICIAL TOMAHAWK EVENT PORTAL</span></div>
+  <header class="ticket-header td-header">
+    <a class="ticket-brand" href="tickets.html" aria-label="TicketDesk Startseite">
+      <span class="brand-mark">T<span>D</span></span><span class="brand-name">TICKET<span>DESK</span></span>
+    </a>
+    <nav class="td-nav" aria-label="TicketDesk Navigation">
+      <a class="active" href="tickets.html">ENTDECKEN</a>
+      <a href="past-events.html">EVENT ARCHIV</a>
+      <button type="button" class="td-nav-button" id="saved-nav">MERKLISTE <span id="saved-count">0</span></button>
+    </nav>
+    <div class="td-header-actions">
+      <button class="td-icon-button" id="cart-open" type="button" aria-label="Warenkorb öffnen">♧ <span id="cart-count">0</span></button>
+      <a class="td-back-link" href="live.html">TOMAHAWK ↗</a>
+    </div>
+  </header>
+
+  <main class="td-main" id="td-main">
+    <section class="td-hero" id="td-hero">
+      <div class="td-hero-copy">
+        <p class="td-eyebrow"><i></i> DISCOVER · SAVE · EXPERIENCE</p>
+        <h1>LIVE STARTS<br><em>RIGHT HERE.</em></h1>
+        <p class="td-hero-intro">Finde deinen nächsten Moment. Alle TOMAHAWK-Shows an einem Ort — übersichtlich, mobil und mit allen wichtigen Infos.</p>
+        <form class="td-search" id="event-search-form" role="search">
+          <span aria-hidden="true">⌕</span>
+          <input id="event-search" type="search" placeholder="Artist, Stadt oder Event suchen …" autocomplete="off" aria-label="Events suchen">
+          <button type="submit">EVENTS FINDEN <b>↗</b></button>
+        </form>
+        <div class="td-hero-meta"><span><b id="upcoming-count">0</b> UPCOMING EVENTS</span><span><b id="saved-hero-count">0</b> GESPEICHERT</span><span><b>24/7</b> EVENT-INFOS</span></div>
+      </div>
+      <div class="td-hero-art" aria-label="TicketDesk Event Visual">
+        <div class="td-art-halo"></div><div class="td-art-orbit td-orbit-a"></div><div class="td-art-orbit td-orbit-b"></div>
+        <div class="td-art-center"><small>TICKETDESK</small><strong>LIVE</strong><span>IS BETTER IN PERSON</span></div>
+        <div class="td-art-stamp">YOUR<br>NEXT<br>MEMORY</div>
+        <div class="td-art-footer"><span>TD / 001</span><span>EST. FOR FANS</span></div>
+      </div>
+    </section>
+
+    <section class="td-discovery" aria-labelledby="discovery-title">
+      <div class="td-section-heading">
+        <div><p class="td-eyebrow">CURATED FOR YOU</p><h2 id="discovery-title">EVENT <em>DISCOVERY</em></h2></div>
+        <a href="past-events.html" class="td-text-link">VERGANGENE SHOWS <b>↗</b></a>
+      </div>
+      <div class="td-toolbar">
+        <div class="td-filters" role="group" aria-label="Eventfilter">
+          <button class="td-filter active" data-filter="all" type="button">ALLE EVENTS</button>
+          <button class="td-filter" data-filter="public" type="button">TICKETS & PUBLIC</button>
+          <button class="td-filter" data-filter="private" type="button">PRIVATE SHOWS</button>
+          <button class="td-filter" data-filter="saved" type="button">MEINE MERKLISTE</button>
+        </div>
+        <label class="td-sort">SORTIEREN
+          <select id="event-sort" aria-label="Events sortieren"><option value="soonest">BALD ZUERST</option><option value="latest">NEUESTE ZUERST</option><option value="city">STADT A–Z</option></select>
+        </label>
+      </div>
+      <div class="td-results-meta"><span id="result-label">Alle kommenden Events</span><span id="result-count">0 EVENTS</span></div>
+      <div class="td-event-grid" id="ticket-event-grid" aria-live="polite"></div>
+      <div class="td-empty" id="ticket-empty" hidden><span>—</span><h3>NO EVENTS FOUND</h3><p>Versuche einen anderen Suchbegriff oder Filter.</p><button id="reset-filters" type="button">FILTER ZURÜCKSETZEN</button></div>
+    </section>
+
+    <section class="td-feature-strip">
+      <div><span class="td-feature-icon">⌕</span><div><strong>SMART DISCOVERY</strong><p>Finde Shows nach Ort, Titel oder Datum.</p></div></div>
+      <div><span class="td-feature-icon">♡</span><div><strong>DEINE MERKLISTE</strong><p>Speichere interessante Events lokal in diesem Browser.</p></div></div>
+      <div><span class="td-feature-icon">▦</span><div><strong>CALENDAR READY</strong><p>Füge kommende Termine direkt zu deinem Kalender hinzu.</p></div></div>
+      <div><span class="td-feature-icon">✓</span><div><strong>OFFICIAL INFO</strong><p>Eventdetails direkt aus der TOMAHAWK-Eventübersicht.</p></div></div>
+    </section>
+
+    <section class="td-bottom-cta"><div><p class="td-eyebrow">NOT THE RIGHT DATE?</p><h2>TAKE A LOOK<br><em>BACK.</em></h2></div><p>Alle bereits vergangenen Auftritte bleiben im Eventarchiv erhalten — inklusive Datum und Veranstaltungsort.</p><a href="past-events.html">PAST EVENTS ANSEHEN <b>↗</b></a></section>
+  </main>
+
+  <main class="td-detail-main" id="td-detail-main" hidden>
+    <div class="td-detail-breadcrumb"><a href="tickets.html">DISCOVER</a><span>/</span><span id="detail-breadcrumb-title">EVENT</span></div>
+    <a href="tickets.html" class="td-back-results">← ALLE EVENTS</a>
+    <section class="td-detail-layout">
+      <div class="td-detail-content">
+        <div class="td-detail-tag"><span></span><b id="detail-status">OFFICIAL EVENT</b></div>
+        <p class="td-eyebrow" id="detail-kicker">TOMAHAWK PRESENTS</p>
+        <h1 id="detail-title">EVENT TITLE</h1>
+        <p class="td-detail-intro" id="detail-description"></p>
+        <div class="td-detail-poster"><div class="td-poster-grid"></div><div class="td-poster-ring"></div><div class="td-poster-copy"><small>TOMAHAWK LIVE</small><strong id="poster-date">31 · 12 · 26</strong><span id="poster-city">KLEINWALSERTAL</span></div><span class="td-poster-code">TD / LIVE SERIES</span></div>
+        <div class="td-detail-facts" id="detail-facts"></div>
+        <div class="td-detail-actions"><button id="calendar-button" type="button">＋ KALENDER</button><button id="share-button" type="button">↗ EVENT TEILEN</button><button id="detail-save" type="button">♡ MERKEN</button></div>
+        <div class="td-detail-info" id="detail-info"></div>
+      </div>
+      <aside class="td-buy-panel">
+        <div class="td-buy-panel-head"><div><span>TICKETDESK</span><h2>Dein Event.</h2></div><div class="td-panel-mark">TD</div></div>
+        <div id="ticket-options" class="td-ticket-options"></div>
+        <div class="td-order-total"><span>GESAMTBETRAG</span><strong id="detail-total">—</strong></div>
+        <button id="add-to-cart" class="td-primary-button" type="button" disabled>IN DEN WARENKORB <b>↗</b></button>
+        <p class="td-checkout-note" id="purchase-note">Ticketverkauf noch nicht freigeschaltet. Preis und Ticketkontingent wurden noch nicht veröffentlicht.</p>
+        <div class="td-trust-line">⌑ <span>OFFICIAL EVENT INFORMATION</span></div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="td-toast" id="td-toast" role="status" aria-live="polite"></div>
+  <div class="td-drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="td-drawer" id="td-drawer" aria-label="Meine TicketDesk Merkliste und Warenkorb" aria-hidden="true">
+    <div class="td-drawer-head"><div><span>TICKETDESK</span><h2 id="drawer-title">MEINE MERKLISTE</h2></div><button id="drawer-close" type="button" aria-label="Schließen">×</button></div>
+    <div class="td-drawer-tabs"><button class="active" type="button" data-drawer-tab="saved">MERKLISTE <span id="drawer-saved-count">0</span></button><button type="button" data-drawer-tab="cart">WARENKORB <span id="drawer-cart-count">0</span></button></div>
+    <div class="td-drawer-content" id="drawer-content"></div>
+    <div class="td-drawer-footer" id="drawer-footer"><small>Deine Merkliste wird nur in diesem Browser gespeichert.</small></div>
+  </aside>
+
+  <footer class="td-footer"><a href="tickets.html" class="td-footer-brand">TICKETDESK<span> / LIVE EXPERIENCES</span></a><div><a href="past-events.html">EVENT ARCHIV</a><a href="live.html">TOMAHAWK</a><a href="contact.html">SUPPORT</a></div><small>© <span id="ticket-year"></span> TICKETDESK · POWERED FOR TOMAHAWK</small></footer>
+  <script src="data.js"></script>
+  <script src="ticket-shop.js"></script>
+</body>
+</html>
