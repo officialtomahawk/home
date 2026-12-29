@@ -1,0 +1,12 @@
+TOMAHAWK + TicketDesk update
+
+- Confirmed venue: Panorama Eventhalle Riezlern.
+- Confirmed Pre-Acts: MR.M (21:15-22:00) and serva.wav (22:00-22:45).
+- Headliner: TOMAHAWK (23:00-01:00).
+- Doors 21:00; event ends 01:00 on 1 January 2027.
+- The event remains SOLD OUT; ticket purchases remain disabled.
+- TOMAHAWK navigation section renamed from LIVE to SHOWS.
+- New canonical page: shows.html. The old live.html redirects to shows.html to preserve older links.
+- TicketDesk's TOMAHAWK button points to the new SHOWS page.
+
+Install: overlay these files into the existing website folder, preserving the folder structure. No image assets need replacing.

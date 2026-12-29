@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="TicketDesk — entdecke öffentliche Live-Events, speichere Favoriten und plane deine nächsten Erlebnisse.">
+  <title>TicketDesk — Find your next live experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ticket-shop.css">
+</head>
+<body class="td-body">
+  <a class="td-skip-link" href="#events">Zum Inhalt springen</a>
+  <header class="td-header">
+    <a class="td-brand" href="tickets.html" aria-label="TicketDesk Startseite">
+      <img src="assets/ticketdesk-logo.png" alt="TicketDesk Logo" width="132" height="42">
+      <span class="td-brand-divider"></span><span class="td-brand-word">TICKETDESK</span>
+    </a>
+    <nav class="td-nav" aria-label="Hauptnavigation">
+      <a href="#events" class="active" data-section-link="events">ENTDECKEN</a>
+      <a href="#how-it-works" data-section-link="how-it-works">SO FUNKTIONIERT'S</a>
+      <a href="#help" data-section-link="help">HILFE</a>
+    </nav>
+    <div class="td-header-actions">
+      <button class="td-header-action" id="saved-open" type="button" aria-label="Merkliste öffnen">Merkliste <span id="saved-count">0</span></button>
+      <button class="td-header-action" id="tickets-open" type="button" aria-label="Meine Tickets öffnen">Meine Tickets <span id="owned-ticket-count">0</span></button>
+      <button class="td-theme-toggle" id="theme-toggle" type="button" aria-label="Farbschema umschalten" title="Farbschema umschalten">◐</button>
+      <a class="td-tomahawk-link" href="https://officialtomahawk.github.io/home/shows.html" target="_blank" rel="noopener noreferrer">TOMAHAWK <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="td-main">
+    <section class="td-hero" aria-labelledby="hero-title">
+      <div class="td-shell td-hero-inner">
+        <div class="td-hero-copy">
+          <p class="td-overline"><span class="td-live-dot"></span> LIVE EXPERIENCES, MADE SIMPLE</p>
+          <h1 id="hero-title">Your next<br><em>live moment.</em></h1>
+          <p class="td-hero-text">Finde Events, die du nicht verpassen möchtest. Entdecke öffentliche Veranstaltungen, speichere deine Favoriten und plane deine nächsten Erlebnisse.</p>
+          <form class="td-search" id="event-search-form" role="search">
+            <span class="td-search-icon" aria-hidden="true">⌕</span>
+            <input id="event-search" type="search" list="search-suggestions" placeholder="Event, Stadt oder Veranstalter suchen" autocomplete="off" aria-label="Events suchen">
+            <datalist id="search-suggestions"></datalist>
+            <button type="button" id="search-clear" aria-label="Suche löschen" hidden>×</button>
+            <button type="submit" class="td-search-submit">Suchen <span aria-hidden="true">↗</span></button>
+          </form>
+          <div class="td-hero-footnote"><span><b id="upcoming-count">0</b> öffentliche Events</span><span>Ein Ort für deine nächsten Erlebnisse</span></div>
+        </div>
+        <div class="td-hero-side" aria-label="TicketDesk Überblick">
+          <div class="td-hero-side-top"><span>TD / DISCOVER</span><span id="hero-today"></span></div>
+          <div class="td-hero-side-main"><span class="td-side-index">01</span><span class="td-side-word">GO<br>LIVE.</span><span class="td-side-line"></span><span class="td-side-caption">FIND IT. SAVE IT. BE THERE.</span></div>
+          <div class="td-hero-side-bottom"><span>MADE FOR LIVE MOMENTS</span><span>TD®</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="td-benefit-row" id="how-it-works" aria-label="TicketDesk Vorteile">
+      <div class="td-shell td-benefit-inner">
+        <div><span class="td-benefit-num">01</span><span><b>FINDEN</b><small>Events gezielt entdecken</small></span></div>
+        <div><span class="td-benefit-num">02</span><span><b>MERKEN</b><small>Favoriten jederzeit parat</small></span></div>
+        <div><span class="td-benefit-num">03</span><span><b>PLANEN</b><small>Termine teilen und speichern</small></span></div>
+        <div><span class="td-benefit-num">04</span><span><b>ERLEBEN</b><small>Alles Wichtige im Blick</small></span></div>
+      </div>
+    </section>
+
+    <section class="td-discovery td-shell" id="events" aria-labelledby="events-title">
+      <div class="td-section-head">
+        <div>
+          <p class="td-overline">DISCOVER WHAT'S NEXT</p>
+          <h2 id="events-title">Explore <em>events.</em></h2>
+          <p class="td-section-intro">Öffentliche Veranstaltungen an einem übersichtlichen Ort.</p>
+        </div>
+        <div class="td-section-count"><strong id="result-count">0</strong><span>EVENTS GEFUNDEN</span></div>
+      </div>
+
+      <div class="td-filter-panel">
+        <div class="td-filter-top">
+          <div class="td-quick-filters" role="group" aria-label="Schnellfilter">
+            <button class="td-chip active" type="button" data-filter="all">Alle Events</button>
+            <button class="td-chip" type="button" data-filter="coming-soon">Demnächst</button>
+            <button class="td-chip" type="button" data-filter="sold-out">Ausverkauft</button>
+            <button class="td-chip" type="button" data-filter="saved">Merkliste</button>
+          </div>
+          <div class="td-view-switch" role="group" aria-label="Ansicht wählen">
+            <button type="button" class="active" data-view="grid" aria-label="Kachelansicht" aria-pressed="true">▦</button>
+            <button type="button" data-view="list" aria-label="Listenansicht" aria-pressed="false">☷</button>
+          </div>
+        </div>
+        <div class="td-filter-grid">
+          <label class="td-field td-field-search"><span>SUCHBEGRIFF</span><input id="filter-search" type="search" placeholder="Name, Ort, Venue …"></label>
+          <label class="td-field"><span>ZEITRAUM</span><select id="date-range"><option value="all">Alle Termine</option><option value="7">Nächste 7 Tage</option><option value="30">Nächste 30 Tage</option><option value="90">Nächste 90 Tage</option></select></label>
+          <label class="td-field"><span>LAND</span><select id="country-filter"><option value="all">Alle Länder</option></select></label>
+          <label class="td-field"><span>KATEGORIE</span><select id="category-filter"><option value="all">Alle Kategorien</option></select></label>
+          <label class="td-field"><span>SORTIEREN</span><select id="event-sort"><option value="date-asc">Datum: bald zuerst</option><option value="date-desc">Datum: später zuerst</option><option value="city">Ort: A–Z</option></select></label>
+        </div>
+        <div class="td-filter-bottom">
+          <div class="td-active-filters" id="active-filters"><span>Alle öffentlichen Events</span></div>
+          <button type="button" id="reset-filters" class="td-reset-button">Filter zurücksetzen <span>↺</span></button>
+        </div>
+      </div>
+
+      <div class="td-results-line"><span id="result-label">Alle kommenden öffentlichen Events</span><span id="results-updated">LIVE AKTUALISIERT</span></div>
+      <div class="td-event-grid" id="ticket-event-grid" aria-live="polite"></div>
+      <div class="td-empty" id="ticket-empty" hidden>
+        <div class="td-empty-mark">—</div><h3>Keine Events gefunden.</h3><p>Versuche einen anderen Suchbegriff oder setze die Filter zurück.</p><button id="empty-reset" type="button" class="td-button td-button-dark">Filter zurücksetzen</button>
+      </div>
+      <div class="td-recent-searches" id="recent-searches" hidden><span>LETZTE SUCHEN</span><div id="recent-search-list"></div><button id="clear-search-history" type="button">Löschen</button></div>
+    </section>
+
+    <section class="td-tools-section">
+      <div class="td-shell td-tools-inner">
+        <div><p class="td-overline">YOUR PLANS, IN ONE PLACE</p><h2>Plan better.<br><em>Go further.</em></h2></div>
+        <div class="td-tool-grid">
+          <article><span>♡</span><b>Merkliste</b><p>Speichere interessante Events lokal in deinem Browser.</p></article>
+          <article><span>↗</span><b>Einfach teilen</b><p>Teile Eventdetails oder kopiere einen direkten Link.</p></article>
+          <article><span>▦</span><b>Kalender-Export</b><p>Übertrage bestätigte Termine in deinen Kalender.</p></article>
+          <article><span>⌖</span><b>Route planen</b><p>Öffne den Veranstaltungsort direkt in deiner Karten-App.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="td-help td-shell" id="help">
+      <div class="td-help-head"><p class="td-overline">GOOD TO KNOW</p><h2>Questions? <em>Answered.</em></h2></div>
+      <div class="td-faq-list">
+        <details><summary>Wie speichere ich ein Event?</summary><p>Nutze das Merken-Symbol auf einer Eventkarte oder auf der Detailseite. Deine Merkliste wird in diesem Browser gespeichert und ist nicht automatisch mit anderen Geräten synchronisiert.</p></details>
+        <details><summary>Kann ich aktuell Tickets kaufen?</summary><p>Nein. Der Ticketverkauf ist derzeit nicht freigeschaltet. TicketDesk dient aktuell dazu, öffentliche Events zu entdecken, Favoriten zu speichern und Veranstaltungen zu planen.</p></details>
+        <details><summary>Wann werden Tickets für Kleinwalsertal verfügbar?</summary><p>Für „New Year's Eve with TOMAHAWK“ sind derzeit keine Tickets buchbar. Sobald der Veranstalter den Verkauf freigibt, werden Ticketinformationen hier veröffentlicht.</p></details>
+        <details><summary>Wo finde ich meine Tickets?</summary><p>Ausgestellte Tickets werden künftig unter „Meine Tickets“ angezeigt. Aktuell ist der Bereich leer, da kein Ticketverkauf freigeschaltet ist.</p></details>
+        <details><summary>Wie erhalte ich eine Erinnerung?</summary><p>Du kannst eine Browser-Erinnerung aktivieren. Sie kann nur ausgelöst werden, wenn TicketDesk in einem geöffneten Browser-Tab läuft und Benachrichtigungen erlaubt sind. Für zuverlässige E-Mail- oder Push-Erinnerungen ist ein zusätzlicher Dienst notwendig.</p></details>
+        <details><summary>Zeigt TicketDesk private oder vergangene Veranstaltungen?</summary><p>Nein. TicketDesk zeigt ausschließlich veröffentlichte öffentliche Veranstaltungen, die noch bevorstehen. Vergangene und private Shows gehören nicht zu diesem Eventkatalog.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <main class="td-detail-main td-shell" id="td-detail-main" hidden>
+    <div class="td-detail-topline"><a href="tickets.html">← ALLE EVENTS</a><span id="detail-breadcrumb">EVENT DETAILS</span></div>
+    <section class="td-detail-layout">
+      <div class="td-detail-content">
+        <div class="td-detail-status"><span class="td-live-dot"></span><b id="detail-status">ÖFFENTLICHES EVENT</b></div>
+        <p class="td-overline" id="detail-category">LIVE EVENT</p>
+        <h1 id="detail-title">Event title</h1>
+        <p class="td-detail-subtitle" id="detail-subtitle"></p>
+        <div class="td-detail-facts" id="detail-facts"></div>
+        <div class="td-detail-description" id="detail-description"></div>
+        <section class="td-lineup-panel" id="detail-lineup" hidden aria-label="Event Line-up"></section>
+        <div class="td-detail-action-row">
+          <button type="button" id="detail-save" class="td-button td-button-outline">♡ Merken</button>
+          <button type="button" id="calendar-button" class="td-button td-button-outline">＋ Kalender</button>
+          <button type="button" id="share-button" class="td-button td-button-outline">↗ Teilen</button>
+          <button type="button" id="map-button" class="td-button td-button-outline">⌖ Route</button>
+          <button type="button" id="reminder-button" class="td-button td-button-outline">◷ Erinnerung</button>
+          <button type="button" id="print-button" class="td-button td-button-outline">PDF / Drucken</button>
+        </div>
+        <div class="td-countdown-card"><span>COUNTDOWN</span><strong id="event-countdown">—</strong><small>bis zum Eventdatum</small></div>
+        <div class="td-detail-meta" id="detail-meta"></div>
+      </div>
+      <aside class="td-ticket-info-panel td-unavailable-panel">
+        <div class="td-buy-head"><span>TICKET INFORMATION</span><b>TD</b></div>
+        <h2 id="ticket-info-title">Ticketverkauf derzeit nicht freigeschaltet.</h2>
+        <p class="td-buy-intro" id="ticket-info-intro">Für diese Veranstaltung können aktuell keine Tickets erworben werden. Du kannst das Event speichern, teilen oder in deinen Kalender übernehmen.</p>
+        <div id="ticket-options" class="td-ticket-options">
+          <div class="td-coming-soon"><span>AKTUELL NICHT VERFÜGBAR</span><h3>Kein Ticketverkauf</h3><p>Für dieses Event sind derzeit keine Tickets freigeschaltet.</p></div>
+        </div>
+        <p class="td-ticket-note" id="ticket-note">Ticketverkauf nicht verfügbar.</p>
+      </aside>
+    </section>
+  </main>
+
+  <div class="td-compare-dock" id="compare-dock" hidden><span><b id="compare-count">0</b> Events ausgewählt</span><button type="button" id="compare-open" class="td-button td-button-dark">Vergleichen</button><button type="button" id="compare-clear" aria-label="Vergleich leeren">×</button></div>
+  <dialog class="td-modal" id="compare-dialog" aria-labelledby="compare-title"><div class="td-modal-head"><div><span class="td-overline">SIDE BY SIDE</span><h2 id="compare-title">Events vergleichen</h2></div><button type="button" class="td-close" data-close-dialog="compare-dialog" aria-label="Schließen">×</button></div><div class="td-compare-content" id="compare-content"></div></dialog>
+<dialog class="td-modal td-share-modal" id="share-dialog" aria-labelledby="share-title">
+    <div class="td-modal-head"><div><span class="td-overline">SPREAD THE MOMENT</span><h2 id="share-title">Event teilen</h2></div><button type="button" class="td-close" data-close-dialog="share-dialog" aria-label="Schließen">×</button></div>
+    <p class="td-share-copy">Teile den direkten TicketDesk-Link mit Freunden.</p>
+    <div class="td-share-link-row"><input id="share-url-field" type="text" readonly aria-label="Event-Link"><button type="button" class="td-button td-button-dark" id="share-copy-button">Link kopieren</button></div>
+    <div class="td-share-actions"><a id="share-whatsapp" class="td-button td-button-outline" href="#" target="_blank" rel="noopener">WhatsApp ↗</a><a id="share-email" class="td-button td-button-outline" href="#">E-Mail ↗</a><button type="button" class="td-button td-button-outline" id="share-native-button">System-Teilen ↗</button></div>
+  </dialog>
+<section id="td-print-sheet" class="td-print-sheet" hidden aria-label="Druckansicht"></section>
+
+  <div class="td-toast" id="td-toast" role="status" aria-live="polite"></div>
+  <div class="td-drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="td-drawer" id="td-drawer" aria-label="Merkliste, meine Tickets und zuletzt angesehen" aria-hidden="true">
+    <div class="td-drawer-head"><div><span>TICKETDESK</span><h2 id="drawer-title">MEINE MERKLISTE</h2></div><button id="drawer-close" type="button" aria-label="Schließen">×</button></div>
+    <div class="td-drawer-tabs"><button class="active" type="button" data-drawer-tab="saved">MERKLISTE <span id="drawer-saved-count">0</span></button><button type="button" data-drawer-tab="owned">TICKETS <span id="owned-ticket-count-drawer">0</span></button><button type="button" data-drawer-tab="recent">ZULETZT <span id="drawer-recent-count">0</span></button></div>
+    <div class="td-drawer-content" id="drawer-content"></div>
+    <div class="td-drawer-footer" id="drawer-footer"><small>Deine Merkliste bleibt in diesem Browser gespeichert.</small></div>
+  </aside>
+
+  <footer class="td-footer">
+    <div class="td-shell td-footer-inner">
+      <a class="td-footer-brand" href="tickets.html"><img src="assets/ticketdesk-logo.png" alt="TicketDesk" width="100" height="32"><span>LIVE EXPERIENCES</span></a>
+      <div class="td-footer-links"><a href="#events">Events</a><a href="#how-it-works">So funktioniert's</a><a href="#help">Hilfe</a></div>
+      <div class="td-footer-meta"><span>© <span id="ticket-year"></span> TICKETDESK</span><span>DISCOVER · SAVE · EXPERIENCE</span></div>
+    </div>
+  </footer>
+
+  <script src="ticketdesk-data.js"></script>
+  <script src="ticket-shop.js"></script>
+</body>
+</html>
